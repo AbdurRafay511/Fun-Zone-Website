@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funzone - Park Information</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <style>
+        /* ================= BODY ================= */
+        body {
+            font-family: 'Comic Sans MS', cursive;
+            background: linear-gradient(135deg, #ff3f9f, #9c27b0, #4a1456);
+            color: white;
+        }
+
+        /* ================= NAVBAR ================= */
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            /* Fun, playful font */
+            background: linear-gradient(135deg, #4a1456, #e91ee2, #9c27b0);
+            /* Vibrant gradient background */
+            background-attachment: fixed;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: linear-gradient(135deg, #4a1456, #ff3f9f);
+            /* Semi-transparent white for a fun overlay */
+            backdrop-filter: blur(10px);
+            /* Modern blur effect */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-bottom: 5px solid #ff3f9f;
+            /* Bright orange border for excitement */
+        }
+
+        .navbar-brand img {
+            transition: transform 0.3s ease;
+            /* Smooth hover effect on logo */
+        }
+
+        .navbar-brand img:hover {
+            transform: scale(1.1);
+            /* Logo grows on hover */
+        }
+
+        .nav-link {
+            color: #ffeb3b !important;
+            /* Orange links */
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #e91e63 !important;
+            /* Pink on hover */
+            transform: translateY(-2px);
+            /* Slight lift effect */
+        }
+
+        .dropdown-menu {
+            background-color: #fff;
+            border: 2px solid #ffeb3b;
+            /* Yellow border */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown-item {
+            color: #333;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: #ffeb3b;
+            /* Yellow highlight */
+            color: #ff5722;
+        }
+
+        /* Search Form Styling */
+        .form-control {
+            border: 2px solid #ff5722;
+            border-radius: 50px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #e91e63;
+            box-shadow: 0 0 5px rgba(233, 30, 99, 0.5);
+        }
+
+        .btn-outline-success {
+            border-color: #ffe600;
+            color: #ffe600;
+            border-radius: 50px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn-outline-success:hover {
+            background-color: #ff3f9f;
+            color: white;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background-color: #ff3f9f;
+                border-radius: 10px;
+                margin-top: 10px;
+                padding: 10px;
+            }
+        }
+
+        .navbar {
+            position: relative;
+            z-index: 1050;
+        }
+
+        .dropdown-menu {
+            z-index: 2000;
+        }
+
+        /* ================= SECTION TITLE ================= */
+        .section-title {
+            color: #ffe600;
+            text-shadow: 0 0 15px #ff3f9f;
+            font-weight: bold;
+        }
+
+        /* ================= CARD STYLE ================= */
+        /* ================= FUNZONE BOX STYLE ================= */
+
+        .fun-box {
+            background: rgba(240, 162, 247, 0.89);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 25px;
+            color: #4a1456;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Title inside box */
+        .fun-box h4 {
+            font-weight: bold;
+            color: #ffe600;
+        }
+
+        /* Section spacing */
+        .fun-section {
+            margin-bottom: 60px;
+        }
+
+        /* Icon Style */
+        .section-icon {
+            font-size: 28px;
+            margin-right: 10px;
+        }
+
+        /* ================= BUTTON ================= */
+        .fun-btn {
+            background: linear-gradient(45deg, #ff3f9f, #9c27b0);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .fun-btn:hover {
+            background: linear-gradient(45deg, #ffe600, #ff3f9f);
+            color: black;
+            transform: scale(1.1);
+        }
+
+        /* ================= PRICING ================= */
+        .pricing-card {
+            background: rgba(240, 162, 247, 0.89);
+            border-radius: 25px;
+            padding: 30px;
+            transition: 0.4s;
+        }
+
+        .pricing-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        /* ================= GALLERY ================= */
+        .gallery img {
+            border-radius: 20px;
+            transition: 0.4s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ================= MAP ================= */
+        .map-area {
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(255, 63, 159, 0.5);
+        }
+
+        .display-4 {
+            color: #ffe600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <div class="container-fluid"> <a class="navbar-brand" href="./index.html"> <img src="./assets/logo.png" alt="Funzone Logo"
+                        width="150" height="auto"> </a> <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"> <span
+                        class="navbar-toggler-icon"></span> </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"> <a class="nav-link active" aria-current="page"
+                                href="./index.html">Home</a>
+                        </li>
+                        <li class="nav-item dropdown"> <a class="nav-link dropdown-toggle" href="#" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false"> Categories </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="./experince.html">EXPERIENCE</a></li>
+                                <li><a class="dropdown-item" href="./leisure&dinning.html">LEISURE & DINNING</a></li>
+                                <li><a class="dropdown-item" href="./parkcharacter.html">PARKS CHARACTERS</a></li>
+                                <li><a class="dropdown-item" href="./whatsup.html">WHATS UP</a></li>
+                                <li><a class="dropdown-item" href="./parkinformation.html">PARK INFORMATION</a></li>
+                                <li><a class="dropdown-item" href="./businessopp.html">BUSINESS OPPORTUNITIES</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <form class="d-flex" role="search" action="./contactus.html">
+                        <button class="btn btn-outline-success" type="submit">Contact Us</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ================= HEADER ================= -->
+        <section class="text-center my-5">
+            <h1 class="display-4 fw-bold animate__animated animate__bounceIn">
+                 Welcome to Funzone Park Information
+            </h1>
+            <p class="lead"><b>Everything you need to know about rides, food, tickets & fun!</b></p>
+        </section>
+
+        <!-- ================= RIDES ================= -->
+        <section class="container fun-section">
+            <h2 class="section-title text-center mb-4"> Thrilling Rides</h2>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="fun-box">
+                        <h4>Sky Drop</h4>
+                        <p>Free fall adventure for adrenaline lovers.</p>
+                        <p><strong>Height Requirement:</strong> 4ft+</p>
+                        <p><strong>Thrill Level:</strong> High</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="fun-box">
+                        <h4>Thunder Coaster</h4>
+                        <p>High speed roller coaster with twists & loops.</p>
+                        <p><strong>Height Requirement:</strong> 4.5ft+</p>
+                        <p><strong>Thrill Level:</strong> Extreme</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="fun-box">
+                        <h4>Ferris Wheel</h4>
+                        <p>Relaxing panoramic park view.</p>
+                        <p><strong>Family Friendly</strong></p>
+                        <p><strong>Thrill Level:</strong> Low</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="fun-box">
+                        <h4>Pirate Ship</h4>
+                        <p>Swing like a pirate on high seas!</p>
+                        <p>Swing high like a real pirate sailing the seas! Fun and exciting for kids and adults.</p>
+                        <p><strong>Thrill Level:</strong> Medium</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="fun-box">
+                        <h4>Bumper Cars</h4>
+                        <p>Crash & laugh with friends.</p>
+                        <p><strong>Family Friendly</strong></p>
+                        <p><strong>Thrill Level:</strong> Fun</p>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+        </section>
+        <!-- ================= FOOD COURT ================= -->
+        <section class="container fun-section">
+            <h2 class="section-title text-center mb-4"> Food Court</h2>
+
+            <div class="fun-box">
+                <p>Burgers, Pizza, Ice Cream, Cold Drinks & Family Dining Area.</p>
+                <p><strong>Seating Capacity:</strong> 200+ Guests</p>
+                <ul>
+                    <li> Fast Food Corner</li>
+                    <li> Ice Cream & Desserts</li>
+                    <li> Refreshment Bar</li>
+                    <li> Family Dining Area</li>
+                </ul>
+                <p><strong>Seating Capacity:</strong> 200+ Guests</p>
+            </div>
+        </section>
+        <!-- ================= SITTING AREA ================= -->
+        <section class="container fun-section">
+            <h2 class="section-title text-center mb-4"> Relax Area</h2>
+
+            <div class="fun-box">
+                <p>Family rest zones, shaded benches, VIP lounge & First Aid.</p>
+                <ul>
+                    <li>Family Rest Zones</li>
+                    <li>Shaded Benches</li>
+                    <li>VIP Lounge Area</li>
+                    <li>First Aid & Help Desk</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================= PLAY ZONE ================= -->
+        <section class="container fun-section">
+            <h2 class="section-title text-center mb-4"> Playing Zone</h2>
+
+            <div class="fun-box">
+                <p>Kids Soft Play, Arcade Games, Mini Bowling & Basketball.</p>
+                <ul>
+                    <li> Kids Soft Play Area</li>
+                    <li> Arcade Games</li>
+                    <li> Mini Basketball</li>
+                    <li> Mini Bowling</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================= PRICING ================= -->
+        <section class="container my-5 text-center">
+            <h2 class="section-title mb-4">Ticket Pricing</h2>
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="pricing-card">
+                        <h3>Kids Pass</h3>
+                        <h1>Rs.1500</h1>
+                        <p>Kids Rides + Play Zone</p>
+                        <button class="fun-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="pricing-card">
+                        <h3>Adventure Pass</h3>
+                        <h1>Rs.2500</h1>
+                        <p>All Thrill Rides</p>
+                        <button class="fun-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="pricing-card">
+                        <h3>Family Package</h3>
+                        <h1>Rs.6000</h1>
+                        <p>4 Members - All Access</p>
+                        <button class="fun-btn">Buy Now</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= GALLERY ================= -->
+        <section class="container my-5 text-center">
+            <h2 class="section-title mb-4"> Ride Gallery</h2>
+            <div class="row gallery g-4">
+                <div class="col-md-4"><img src="./assets/ride 1 (1).jpg" class="img-fluid"></div>
+                <div class="col-md-4"><img src="./assets/ride 3.jpg" class="img-fluid"></div>
+                <div class="col-md-4"><img src="./assets/ride 6.jpg" class="img-fluid"></div>
+                <div class="col-md-4"><img src="./assets/ride2.jpg" class="img-fluid"></div>
+                <div class="col-md-4"><img src="./assets/ride 5.jpg" class="img-fluid"></div>
+                <div class="col-md-4"><img src="./assets/ride 4.jpg" class="img-fluid"></div>
+            </div>
+        </section>
+
+        <!-- ================= MAP ================= -->
+        <section class="container my-5 text-center">
+            <h2 class="section-title mb-4"> Park Map</h2>
+            <div class="map-area">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.4812833195874!2d67.09645347529828!3d24.915669243046285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb3395cdadc7597%3A0xcb8c122c9c9eaaef!2sSindbad&#39;s%20Wonderland%20Amusement%20Park!5e0!3m2!1sen!2s!4v1771625590772!5m2!1sen!2s"
+                    width="800" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <button class="fun-btn mt-4" onclick="alert('Welcome to Funzone Park! Explore all rides!')">Explore
+                Map</button>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+        <!-- Footer -->
+        <footer class="text-center text-lg-start" style="background-color: #4a1456; color: #ffe600;">
+            <!-- Section: Social media -->
+            <section class="text-white justify-content-center justify-content-lg-between p-4 border-bottom"
+                style="background-color: #ff3f9f;">
+                <!-- Left -->
+                <div class="me-5 d-none d-lg-block" style="color: #ffe600;">
+                    <h4> Step Into the World of Adventure!</h4>
+                </div>
+                <!-- Left -->
+            </section>
+            <!-- Section: Social media -->
+
+            <!-- Section: Links  -->
+            <section>
+                <div class="container text-center text-md-start mt-5">
+                    <!-- Grid row -->
+                    <div class="row mt-3">
+                        <!-- Grid column -->
+                        <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+                            <!-- Content -->
+                            <h6 class="text-uppercase fw-bold mb-4 fs-4" style="color: #ffe600;">
+                                <i class="fa-solid fa-crown me-3"></i>FUNZONE
+                            </h6>
+                            <p><a href="#!" style="color: #00f7ff;">
+                                    Experience endless thrills, laughter, and adventure at Funzone — where every moment
+                                    sparks joy, excitement, and unforgettable memories!
+                            </p></a>
+                        </div>
+                        <!-- Grid column -->
+
+                        <!-- Grid column -->
+                        <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
+                            <!-- Links -->
+                            <h6 class="text-uppercase fw-bold mb-4 fs-4" style="color: #ffe600;">
+                                PAGES
+                            </h6>
+                            <p>
+                                <a href="./index.html" style="color: #00f7ff;">Home</a>
+                            </p>
+                            <p>
+                                <a href="./experince.html" style="color: #00f7ff;">EXPERIENCE</a>
+                            </p>
+                            <p>
+                                <a href="./leisure&dinning.html" style="color: #00f7ff;">LEISURE & DINNING</a>
+                            </p>
+                            <p>
+                                <a href="./parkcharacter.html" style="color: #00f7ff;">PARKS CHARACTERS</a>
+                            </p>
+                            <p>
+                                <a href="./whatsup.html" style="color: #00f7ff;">WHATS UP</a>
+                            </p>
+                        </div>
+                        <!-- Grid column -->
+
+                        <!-- Grid column -->
+                        <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+                            <!-- Links -->
+                            <h6 class="text-uppercase fw-bold mb-4 fs-4" style="color: #ffe600;">Contact</h6>
+                            <p><i class="fas fa-home me-3"></i><a href="#!" style="color: #00f7ff;">karachi, KU 75300,
+                                    pk
+                            </p></a>
+                            <p>
+                                <i class="fas fa-envelope me-3"></i><a href="#!" style="color: #00f7ff;">
+                                    funzone@gmail.com.com</a>
+                            </p>
+                            <p><i class="fas fa-phone me-3"></i><a href="#!" style="color: #00f7ff;"> + 92 335 599 6444
+                            </p>
+                            </a>
+                        </div>
+                        <!-- Grid column -->
+                    </div>
+                    <!-- Grid row -->
+                </div>
+            </section>
+            <!-- Section: Links  -->
+
+            <!-- Copyright -->
+            <div class="text-center p-4" style="background-color: #ff3f9f; color: #4a1456;">
+                © 2026 Copyright:
+                <a class="fw-bold" href="./index.html" style="color: #4a1456;">Funzone</a>
+            </div>
+            <!-- Copyright -->
+        </footer>
+        <!-- Footer -->
+
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+
+</html>

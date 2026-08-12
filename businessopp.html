@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funzone - Indoor Theme Park</title>
+
+    <!--Bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./style.css">
+    <!-- =========Animation======== -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <style>
+        /* Custom CSS for Funzone Theme Park Website */
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            /* Fun, playful font */
+            background: linear-gradient(135deg, #4a1456, #e91ee2, #9c27b0);
+            /* Vibrant gradient background */
+            background-attachment: fixed;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: linear-gradient(135deg, #4a1456, #ff3f9f);
+            /* Semi-transparent white for a fun overlay */
+            backdrop-filter: blur(10px);
+            /* Modern blur effect */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-bottom: 5px solid #ff3f9f;
+            /* Bright orange border for excitement */
+        }
+
+        .navbar-brand img {
+            transition: transform 0.3s ease;
+            /* Smooth hover effect on logo */
+        }
+
+        .navbar-brand img:hover {
+            transform: scale(1.1);
+            /* Logo grows on hover */
+        }
+
+        .nav-link {
+            color: #ffeb3b !important;
+            /* YELLOW links */
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #e91e63 !important;
+            /* Pink on hover */
+            transform: translateY(-2px);
+            /* Slight lift effect */
+        }
+
+        .dropdown-menu {
+            background-color: #fff;
+            border: 2px solid #ffeb3b;
+            /* Yellow border */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown-item {
+            color: #333;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: #ffeb3b;
+            /* Yellow highlight */
+            color: #ff5722;
+        }
+
+        /* Search Form Styling */
+        .form-control {
+            border: 2px solid #ff5722;
+            border-radius: 50px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #e91e63;
+            box-shadow: 0 0 5px rgba(233, 30, 99, 0.5);
+        }
+
+        .btn-outline-success {
+            border-color: #ffe600;
+            color: #ffe600;
+            border-radius: 50px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn-outline-success:hover {
+            background-color: #ff3f9f;
+            color: white;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background-color: #ff3f9f;
+                border-radius: 10px;
+                margin-top: 10px;
+                padding: 10px;
+            }
+        }
+
+        .navbar {
+            position: relative;
+            z-index: 1050;
+        }
+
+        .dropdown-menu {
+            z-index: 2000;
+        } body {
+            font-family: 'Comic Sans MS', cursive;
+            background: linear-gradient(135deg, #4a1456, #ff3f9f);
+            color: white;
+        }
+
+        .blog-section {
+            padding: 60px 0;
+        }
+
+        .blog-card {
+            background: white;
+            color: #4a1456;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.4s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .blog-card img {
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .price-box {
+            background: #ff3f9f;
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .main-heading {
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: bold;
+            font-size: 40px;
+        }
+
+        .highlight {
+            color: #ffeb3b;
+            font-weight: bold;
+        }
+        .main-heading{
+            color:  #ffeb3b;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid"> <a class="navbar-brand" href="./index.html"> <img src="./assets/logo.png" alt="Funzone Logo"
+                    width="150" height="auto"> </a> <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"> <span
+                    class="navbar-toggler-icon"></span> </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"> <a class="nav-link active" aria-current="page" href="./index.html">Home</a>
+                    </li>
+                    <li class="nav-item dropdown"> <a class="nav-link dropdown-toggle" href="#" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false"> Categories </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="./experince.html">EXPERIENCE</a></li>
+                            <li><a class="dropdown-item" href="./leisure&dinning.html">LEISURE & DINNING</a></li>
+                            <li><a class="dropdown-item" href="./parkcharacter.html">PARKS CHARACTERS</a></li>
+                            <li><a class="dropdown-item" href="./whatsup.html">WHATS UP</a></li>
+                            <li><a class="dropdown-item" href="./parkinformation.html">PARK INFORMATION</a></li>
+                            <li><a class="dropdown-item" href="./businessopp.html">BUSINESS OPPORTUNITIES</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search" action="./contactus.html">
+                    <button class="btn btn-outline-success" type="submit">Contact Us</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- ================= BUSINESS SECTION ================= -->
+
+     <div class="container blog-section">
+
+        <h1 class="main-heading animate__animated animate__fadeInDown">
+            BUSINESS OPPORTUNITIES AT FUNZONE
+        </h1>
+
+        <p class="text-center mb-5 animate__animated animate__fadeInUp text-black"><b>
+            Funzone offers small rental spaces inside the park where you can set up
+            <span class="highlight">Food Stalls</span>,
+            <span class="highlight">Toy Stalls</span> or even
+            <span class="highlight">Ticket-Based Play Areas</span>.
+            Start your business during cultural events and earn high profits.
+        </p></b>
+
+        <div class="row g-4">
+
+            <!-- 1 -->
+            <div class="col-md-6 col-lg-4 animate__animated animate__zoomIn">
+                <div class="blog-card">
+                    <img src="./assets/14th August Event.jpg" class="w-100">
+                    <div class="p-4">
+                        <h4><b>14th August Event</b></h4>
+                        <p>Set up patriotic food stalls, flag toys and kids play zones during Independence Day
+                            celebration.</p>
+                        <div class="price-box">Food Stall: Rs. 15,000 / Day<br>Toy Stall: Rs. 12,000 / Day</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="col-md-6 col-lg-4 animate__animated animate__zoomIn">
+                <div class="blog-card">
+                    <img src="./assets/eid.jpg" class="w-100">
+                    <div class="p-4">
+                        <h4><b>Eid Festival</b></h4>
+                        <p>Perfect time for food vendors, mehndi corners and toy stalls for children.</p>
+                        <div class="price-box">Food Stall: Rs. 20,000 / Day<br>Toy Stall: Rs. 15,000 / Day</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="col-md-6 col-lg-4 animate__animated animate__zoomIn">
+                <div class="blog-card">
+                    <img src="./assets/ramadan.webp" class="w-100">
+                    <div class="p-4">
+                        <h4><b>Ramadan Nights</b></h4>
+                        <p>Iftar food counters and kids toy stalls attract huge crowds during Ramadan evenings.</p>
+                        <div class="price-box">Food Stall: Rs. 18,000 / Day<br>Toy Stall: Rs. 13,000 / Day</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="col-md-6 col-lg-4 animate__animated animate__zoomIn">
+                <div class="blog-card">
+                    <img src="./assets/spring.jpg" class="w-100">
+                    <div class="p-4">
+                        <h4><b>Spring Festival</b></h4>
+                        <p>Traditional snacks, kites, toys and family games during Basant celebrations.</p>
+                        <div class="price-box">Food Stall: Rs. 14,000 / Day<br>Toy Stall: Rs. 10,000 / Day</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="col-md-6 col-lg-4 animate__animated animate__zoomIn">
+                <div class="blog-card">
+                    <img src="./assets/pakday.jpg" class="w-100">
+                    <div class="p-4">
+                        <h4><b>Pakistan Day (23rd March)</b></h4>
+                        <p>National themed stalls and activity booths attract families and school groups.</p>
+                        <div class="price-box">Food Stall: Rs. 16,000 / Day<br>Toy Stall: Rs. 12,000 / Day</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="col-md-6 col-lg-4 animate__animated animate__zoomIn">
+                <div class="blog-card">
+                    <img src="./assets/holiday.jpg" class="w-100">
+                    <div class="p-4">
+                        <h4><b>School Holiday Special</b></h4>
+                        <p>Create ticket-based mini play areas and fun snack counters during vacations.</p>
+                        <div class="price-box">Play Area Space: Rs. 25,000 / Week<br>Food Stall: Rs. 15,000 / Day</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center text-lg-start" style="background-color: #4a1456; color: #ffe600;">
+        <!-- Section: Social media -->
+        <section class="text-white justify-content-center justify-content-lg-between p-4 border-bottom"
+            style="background-color: #ff3f9f;">
+            <!-- Left -->
+            <div class="me-5 d-none d-lg-block" style="color: #ffe600;">
+                <h4> Step Into the World of Adventure!</h4>
+            </div>
+            <!-- Left -->
+        </section>
+        <!-- Section: Social media -->
+
+        <!-- Section: Links  -->
+        <section>
+            <div class="container text-center text-md-start mt-5">
+                <!-- Grid row -->
+                <div class="row mt-3">
+                    <!-- Grid column -->
+                    <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+                        <!-- Content -->
+                        <h6 class="text-uppercase fw-bold mb-4 fs-4" style="color: #ffe600;">
+                            <i class="fa-solid fa-crown me-3"></i>FUNZONE
+                        </h6>
+                        <p><a href="#!" style="color: #00f7ff;">
+                                Experience endless thrills, laughter, and adventure at Funzone — where every moment
+                                sparks joy, excitement, and unforgettable memories!
+                        </p></a>
+                    </div>
+                    <!-- Grid column -->
+
+                    <!-- Grid column -->
+                    <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4 fs-4" style="color: #ffe600;">
+                            PAGES
+                        </h6>
+                        <p>
+                            <a href="./index.html" style="color: #00f7ff;">Home</a>
+                        </p>
+                        <p>
+                            <a href="./experince.html" style="color: #00f7ff;">EXPERIENCE</a>
+                        </p>
+                        <p>
+                            <a href="./leisure&dinning.html" style="color: #00f7ff;">LEISURE & DINNING</a>
+                        </p>
+                        <p>
+                            <a href="./parkcharacter.html" style="color: #00f7ff;">PARKS CHARACTERS</a>
+                        </p>
+                        <p>
+                            <a href="./whatsup.html" style="color: #00f7ff;">WHATS UP</a>
+                        </p>
+                    </div>
+                    <!-- Grid column -->
+
+                    <!-- Grid column -->
+                    <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4 fs-4" style="color: #ffe600;">Contact</h6>
+                        <p><i class="fas fa-home me-3"></i><a href="#!" style="color: #00f7ff;">karachi, KU 75300, pk
+                        </p></a>
+                        <p>
+                            <i class="fas fa-envelope me-3"></i><a href="#!" style="color: #00f7ff;">
+                                funzone@gmail.com.com</a>
+                        </p>
+                        <p><i class="fas fa-phone me-3"></i><a href="#!" style="color: #00f7ff;"> + 92 335 599 6444</p>
+                        </a>
+                    </div>
+                    <!-- Grid column -->
+                </div>
+                <!-- Grid row -->
+            </div>
+        </section>
+        <!-- Section: Links  -->
+
+        <!-- Copyright -->
+        <div class="text-center p-4" style="background-color: #ff3f9f; color: #4a1456;">
+            © 2026 Copyright:
+            <a class="fw-bold" href="./index.html" style="color: #4a1456;">Funzone</a>
+        </div>
+        <!-- Copyright -->
+    </footer>
+    <!-- Footer -->
+
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+</html>

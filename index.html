@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funzone - Indoor Theme Park</title>
+    <!--Bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        /* Custom CSS for Funzone Theme Park Website */
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            /* Fun, playful font */
+            background: linear-gradient(135deg, #f2ff3b, #4a1456, #e91ee2, #9c27b0);
+            /* Vibrant gradient background */
+            background-attachment: fixed;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: linear-gradient(135deg, #4a1456, #ff3f9f);
+            /* Semi-transparent white for a fun overlay */
+            backdrop-filter: blur(10px);
+            /* Modern blur effect */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-bottom: 5px solid #ff3f9f;
+            /* Bright orange border for excitement */
+        }
+
+        .navbar-brand img {
+            transition: transform 0.3s ease;
+            /* Smooth hover effect on logo */
+        }
+
+        .navbar-brand img:hover {
+            transform: scale(1.1);
+            /* Logo grows on hover */
+        }
+
+        .nav-link {
+            color: #ffeb3b !important;
+            /* Orange links */
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #e91e63 !important;
+            /* Pink on hover */
+            transform: translateY(-2px);
+            /* Slight lift effect */
+        }
+
+        .dropdown-menu {
+            background-color: #fff;
+            border: 2px solid #ffeb3b;
+            /* Yellow border */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown-item {
+            color: #333;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: #ffeb3b;
+            /* Yellow highlight */
+            color: #ff5722;
+        }
+
+        /* Search Form Styling */
+        .form-control {
+            border: 2px solid #ff5722;
+            border-radius: 50px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #e91e63;
+            box-shadow: 0 0 5px rgba(233, 30, 99, 0.5);
+        }
+
+        .btn-outline-success {
+            border-color: #ffe600;
+            color: #ffe600;
+            border-radius: 50px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn-outline-success:hover {
+            background-color: #ff3f9f;
+            color: white;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background-color: #ff3f9f;
+                border-radius: 10px;
+                margin-top: 10px;
+                padding: 10px;
+            }
+        }
+
+        .navbar {
+            position: relative;
+            z-index: 1050;
+        }
+
+        .dropdown-menu {
+            z-index: 2000;
+        }
+
+        .carousel {
+            position: relative;
+            z-index: 1;
+        }
+
+
+        /* ============================= */
+        /* VENUES SECTION */
+        /* ============================= */
+
+        .venues-section {
+            position: relative;
+            margin-top: -80px;
+            z-index: 5;
+        }
+
+        .venues-wrapper {
+            background: #4a1456;
+            position: relative;
+        }
+
+        /* Pink Label */
+        .venues-label {
+            position: absolute;
+            top: -25px;
+            left: 60px;
+            background: #ff3f9f;
+            color: white;
+            padding: 15px 40px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Cards */
+        .venue-card {
+            background: #4a1456;
+            text-align: center;
+            padding: 60px 20px;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .venue-card:nth-child(odd) {
+            background: #5e1b6f;
+        }
+
+        .venue-card h4 {
+            color: #ffe600;
+            font-weight: 800;
+        }
+
+        .venue-card p {
+            color: #00f7ff;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* Play Button */
+        .play-btn {
+            display: inline-block;
+            border: 2px solid #00f7ff;
+            color: #ffe600;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .play-btn:hover {
+            background: #00f7ff;
+            color: #4a1456;
+        }
+
+        /* Divider */
+        .divider-line {
+            height: 6px;
+            background: #ff3f9f;
+        }
+
+        /* Bottom Venue */
+        .venue-bottom {
+            background: #5e1b6f;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .venue-bottom h4 {
+            color: #ffe600;
+            font-weight: 800;
+        }
+
+        .venue-bottom p {
+            color: #00f7ff;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* LEFT CONTENT */
+        .hero-left {
+            width: 50%;
+            background: #f6b40f;
+            padding: 100px 80px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-left h1 {
+            font-size: 60px;
+            font-weight: 700;
+            color: #6a1b7c;
+            margin-bottom: 30px;
+        }
+
+        .hero-left p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #222;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-left .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 40px;
+            background: #00bcd4;
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .hero-left .btn:hover {
+            background: #0097a7;
+        }
+
+        /* Decorative Shape */
+        .hero-left::after {
+            content: "";
+            position: absolute;
+            right: -100px;
+            top: 0;
+            width: 200px;
+            height: 100%;
+            background: #f6b40f;
+            transform: skewX(-15deg);
+        }
+
+        /* RIGHT IMAGE */
+        .hero-right {
+            width: 50%;
+            background: url('./assets/arcade.jpg.jpg') no-repeat center center/cover;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-left,
+            .hero-right {
+                width: 100%;
+            }
+
+            .hero-left {
+                padding: 60px 30px;
+            }
+
+            .hero-left h1 {
+                font-size: 40px;
+            }
+
+            .hero-left::after {
+                display: none;
+            }
+
+            .hero-right {
+                height: 400px;
+            }
+        }
+
+        .funland-btn {
+            display: inline-block;
+            padding: 18px 45px;
+            border-radius: 50px;
+            background-color: #f6c20e;
+            /* Yellow background */
+            color: #4b1c78;
+            /* Purple text */
+            font-weight: 700;
+            font-size: 18px;
+            text-decoration: none;
+            border: 3px solid #00b5e2;
+            /* Blue border */
+            transition: all 0.3s ease;
+        }
+
+        /* Hover Effect */
+        .funland-btn:hover {
+            background-color: #4b1c78;
+            /* Purple background */
+            color: #ffffff;
+            /* White text */
+            border-color: #4b1c78;
+        }
+    </style>
+</head>
+
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid"> <a class="navbar-brand" href="./index.html"> <img src="./assets/logo.png" alt="Funzone Logo"
+                    width="150" height="auto"> </a> <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"> <span
+                    class="navbar-toggler-icon"></span> </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"> <a class="nav-link active" aria-current="page" href="./index.html">Home</a>
+                    </li>
+                    <li class="nav-item dropdown"> <a class="nav-link dropdown-toggle" href="#" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false"> Categories </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="./experince.html">EXPERIENCE</a></li>
+                            <li><a class="dropdown-item" href="./leisure&dinning.html">LEISURE & DINNING</a></li>
+                            <li><a class="dropdown-item" href="./parkcharacter.html">PARKS CHARACTERS</a></li>
+                            <li><a class="dropdown-item" href="./whatsup.html">WHATS UP</a></li>
+                            <li><a class="dropdown-item" href="./parkinformation.html">PARK INFORMATION</a></li>
+                            <li><a class="dropdown-item" href="./businessopp.html">BUSINESS OPPORTUNITIES</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search" action="./contactus.html">
+                    <button class="btn btn-outline-success" type="submit">Contact Us</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
+                aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+                aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+                aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="./assets/banner 1.jpg" class="d-block w-100 object-fit-contain img-fluid" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="./assets/banner2.jpg" class="d-block w-100 object-fit-contain img-fluid" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="./assets/banner3.jpg" class="d-block w-100 object-fit-contain img-fluid" alt="...">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <section class="venues-section">
+        <div class="container-fluid p-0">
+            <div class="venues-wrapper">
+
+                <div class="venues-label">OUR VENUES</div>
+
+                <div class="row g-0">
+                    <div class="col venue-card">
+                        <h4>EXPERIENCE</h4>
+                        <a href="./experince.html" class="play-btn text-decoration-none">▶</a>
+                    </div>
+
+                    <div class="col venue-card">
+                        <h4>LEISURE & DINNING</h4>
+                        <a href="./leisure&dinning.html" class="play-btn text-decoration-none">▶</a>
+                    </div>
+
+                    <div class="col venue-card">
+                        <h4>PARKS CHARACTERS</h4>
+                        <a href="./parkcharacter.html" class="play-btn text-decoration-none">▶</a>
+
+                    </div>
+
+                    <div class="col venue-card">
+                        <h4>WHATS UP</h4>
+                        <a href="./whatsup.html" class="play-btn text-decoration-none">▶</a>
+                    </div>
+
+                    <div class="col venue-card">
+                        <h4>PARK INFORMATION</h4>
+                        <a href="./parkinformation.html" class="play-btn text-decoration-none">▶</a>
+                    </div>
+                </div>
+
+                <div class="divider-line"></div>
+
+                <div class="venue-bottom">
+                    <h4>BUSINESS OPPORTUNITIES</h4>
+                    <a href="./businessopp.html" class="play-btn text-decoration-none">▶</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="hero">
+        <div class="hero-left">
+            <h1>Funzone<br>Theme Park</h1>
+            <p>
+                Welcome to Funzone Theme Park, where excitement meets adventure and unforgettable memories begin! Step
+                into a world filled with thrilling rides, family-friendly attractions, live entertainment, and endless
+                fun for visitors of all ages.
+            </p>
+            <a href="./parkinformation.html" class="funland-btn">FIND OUT WHY</a>
+        </div>
+
+        <div class="hero-right"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-lg-start" style="background-color: #4a1456; color: #ffe600;">
+        <!-- Section: Social media -->
+        <section class="text-white justify-content-center justify-content-lg-between p-4 border-bottom"
+            style="background-color: #ff3f9f;">
+            <!-- Left -->
+            <div class="me-5 d-none d-lg-block" style="color: #4a1456;">
+                <h4><B> Step Into the World of Adventure!</B></h4>
+            </div>
+            <!-- Left -->
+        </section>
+        <!-- Section: Social media -->
+
+        <!-- Section: Links  -->
+        <section>
+            <div class="container text-center text-md-start mt-5">
+                <!-- Grid row -->
+                <div class="row mt-3">
+                    <!-- Grid column -->
+                    <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+                        <!-- Content -->
+                        <h6 class="text-uppercase fw-bold mb-4 fs-4" style="color: #ffe600;">
+                            <i class="fa-solid fa-crown me-3"></i>FUNZONE
+                        </h6>
+                        <p><a href="#!" style="color: #00f7ff;">
+                                Experience endless thrills, laughter, and adventure at Funzone — where every moment
+                                sparks joy, excitement, and unforgettable memories!
+                        </p></a>
+                    </div>
+                    <!-- Grid column -->
+
+                    <!-- Grid column -->
+                    <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4 fs-4" style="color: #ffe600;">
+                            PAGES
+                        </h6>
+                        <p>
+                            <a href="./index.html" style="color: #00f7ff;">Home</a>
+                        </p>
+                        <p>
+                            <a href="./experince.html" style="color: #00f7ff;">EXPERIENCE</a>
+                        </p>
+                        <p>
+                            <a href="./leisure&dinning.html" style="color: #00f7ff;">LEISURE & DINNING</a>
+                        </p>
+                        <p>
+                            <a href="./parkcharacter.html" style="color: #00f7ff;">PARKS CHARACTERS</a>
+                        </p>
+                        <p>
+                            <a href="./whatsup.html" style="color: #00f7ff;">WHATS UP</a>
+                        </p>
+                    </div>
+                    <!-- Grid column -->
+
+                    <!-- Grid column -->
+                    <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+                        <!-- Links -->
+                        <h6 class="text-uppercase fw-bold mb-4 fs-4" style="color: #ffe600;">Contact</h6>
+                        <p><i class="fas fa-home me-3"></i><a href="#!" style="color: #00f7ff;">karachi, KU 75300, pk
+                        </p></a>
+                        <p>
+                            <i class="fas fa-envelope me-3"></i><a href="#!" style="color: #00f7ff;">
+                                funzone@gmail.com.com</a>
+                        </p>
+                        <p><i class="fas fa-phone me-3"></i><a href="#!" style="color: #00f7ff;"> + 92 335 599 6444</p>
+                        </a>
+                    </div>
+                    <!-- Grid column -->
+                </div>
+                <!-- Grid row -->
+            </div>
+        </section>
+        <!-- Section: Links  -->
+
+        <!-- Copyright -->
+        <div class="text-center p-4" style="background-color: #ff3f9f; color: #4a1456;">
+            © 2026 Copyright:
+            <a class="fw-bold" href="./index.html" style="color: #4a1456;">Funzone</a>
+        </div>
+        <!-- Copyright -->
+    </footer>
+    <!-- Footer -->
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
